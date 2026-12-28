@@ -6,12 +6,12 @@ import { cn } from "@/lib/utils";
 // 6px radius (rounded-md), subtle borders, light backgrounds.
 // Transitions: 0.15s cubic-bezier(0.4, 0, 0.2, 1) via transition-colors.
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap outline-none select-none cursor-pointer transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap outline-none select-none cursor-pointer transition-colors press-spring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
-          "bg-[var(--primary)] text-[var(--primary-foreground)] hover:brightness-110 focus-visible:[outline:2px_solid_var(--ring)] focus-visible:outline-offset-2",
+          "bg-[var(--primary)] text-[var(--primary-foreground)] hover:brightness-110 clip-fox-facet press-spring focus-visible:[outline:2px_solid_var(--ring)] focus-visible:outline-offset-2",
         outline:
           "border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--muted)] focus-visible:[outline:2px_solid_var(--ring)] focus-visible:outline-offset-2",
         ghost:

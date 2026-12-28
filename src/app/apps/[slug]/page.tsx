@@ -78,7 +78,7 @@ export default async function AppDetail({ params }: { params: Promise<{ slug: st
 
         <Separator className="my-8" />
 
-        <Card>
+        <Card foxFacet>
           <CardHeader>
             <CardTitle className="text-lg">About</CardTitle>
           </CardHeader>

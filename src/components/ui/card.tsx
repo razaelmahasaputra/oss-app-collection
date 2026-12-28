@@ -3,16 +3,19 @@ import { cn } from "@/lib/utils";
 
 // OpenRouter light theme: 6px radius (rounded-md), light background,
 // subtle rgba(3,8,10,0.078) border.
-const Card = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => (
+interface CardProps
+  extends React.HTMLAttributes<HTMLDivElement> {
+  foxFacet?: boolean;
+}
+
+const Card = React.forwardRef<HTMLDivElement, CardProps>(({ className, foxFacet = false, ...props }, ref) => (
   <div
     ref={ref}
     role="region"
     aria-label="Card"
     className={cn(
       "rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]",
+      foxFacet && "clip-fox-facet",
       className,
     )}
     {...props}

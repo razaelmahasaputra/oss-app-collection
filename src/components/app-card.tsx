@@ -15,7 +15,7 @@ export function AppCard({ app }: { app: App }) {
   const initial = app.name.charAt(0).toUpperCase();
   return (
     <Link href={`/apps/${app.slug}`} className="block">
-      <Card className="border-[var(--border)] hover:border-[var(--primary)] transition-colors group">
+      <Card className="border-[var(--border)] hover:border-[var(--primary)] transition-colors group clip-fox-facet">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-md bg-muted text-base font-semibold border border-border">

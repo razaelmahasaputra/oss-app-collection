@@ -101,3 +101,19 @@
     transform: translateX(100%);
   }
 }
+
+/* Curiosity Design: fox-facet cut on cards and primary buttons. */
+.clip-fox-facet {
+  clip-path: polygon(100% 0, 100% 88%, 88% 100%, 100% 100%);
+}
+
+/* Spring press: 0.15s color transitions, fast 180ms transform press. */
+.press-spring {
+  transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.press-spring:active {
+  transform: scale(0.97);
+}

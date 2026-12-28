@@ -29,7 +29,19 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Design
 
-OpenRouter light theme — single light theme (canvas `#fcfcfe`, text `#03080a`, border `rgba(3,8,10,0.078)`, primary `#7624f4` with white text, 6px radius `rounded-md`, "Plus Jakarta Sans" with Geist fallback, font-weight 500 medium, transitions `0.15s cubic-bezier(0.4, 0, 0.2, 1)`), no light/dark mode toggle. shadcn/ui components (button, card, badge, input, separator, skeleton) restyled to OpenRouter tokens, baseColor `neutral`, no custom registry.
+Curiosity Design structure + OpenRouter color tokens — single light theme only,
+no dark mode and no theme toggle.
+
+- Tokens (scraped from openrouter.ai): canvas/background `#fcfcfe`,
+  text/foreground `#03080a`, border `rgba(3, 8, 10, 0.078)`, primary `#7624f4`
+  with white primary-foreground, muted `#f3f4f6`, radius 6px (`rounded-md`),
+  transitions `0.15s cubic-bezier(0.4, 0, 0.2, 1)`.
+- Structure from Curiosity Design: square-ish cards/buttons with a fox-facet
+  clip-path cut on the top-right corner and a spring press (active: scale 0.97
+  over 180ms).
+- Font: Geist sans/mono, font-weight 500 medium.
+- shadcn/ui components (button, card, badge, input, separator, skeleton)
+  restyled to OpenRouter tokens, baseColor `neutral`, no custom registry.
 
 ## Routes
 
