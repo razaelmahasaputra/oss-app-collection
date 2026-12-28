@@ -15,3 +15,33 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Project Overview
+
+**OSS App Collection** — a curated list of favorite open-source apps. The site is public and read-only; contributions happen via PR by editing `src/data/apps.ts`.
+
+## Stack
+
+- Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, shadcn/ui
+- Data is file-based in `src/data/apps.ts` (no CMS)
+- Deployed on Vercel
+- Build requires `--webpack` on Android/Termux (Turbopack is unsupported on android/arm64); production builds run on Vercel
+
+## Design
+
+OpenRouter light theme — single light theme (canvas `#fcfcfe`, text `#03080a`, border `rgba(3,8,10,0.078)`, primary `#7624f4` with white text, 6px radius `rounded-md`, "Plus Jakarta Sans" with Geist fallback, font-weight 500 medium, transitions `0.15s cubic-bezier(0.4, 0, 0.2, 1)`), no light/dark mode toggle. shadcn/ui components (button, card, badge, input, separator, skeleton) restyled to OpenRouter tokens, baseColor `neutral`, no custom registry.
+
+## Routes
+
+- `/` — listing with search + category/tag filter
+- `/apps/[slug]` — detail page
+- Deployed behind the razeal-fox proxy at `/t/oss-app-collection`
+
+## Conventions
+
+- Edit `src/data/apps.ts` to add apps, then open a PR
+- Run builds with `--webpack` locally (Termux); Vercel builds normally
+
+## Related Repo
+
+`razeal-fox` at `~/razael-fox` proxies `/t/oss-app-collection` → `https://oss-app-collection.vercel.app/t/oss-app-collection` via `vercel.json` rewrites.

@@ -10,9 +10,9 @@ function Skeleton({ className, ...props }: SkeletonProps) {
     <div
       {...props}
       className={cn(
-        // Curiosity Design: square corners (no radius), surface-muted fill,
-        // opacity pulse signals pending state. Geometry comes from h/w classes.
-        "skeleton-bar rounded-none",
+        // OpenRouter light theme: 6px radius (rounded-md), muted light fill
+        // with a subtle purple pulse for pending states.
+        "skeleton-bar rounded-md animate-pulse",
         className,
       )}
     />
@@ -21,4 +21,3 @@ function Skeleton({ className, ...props }: SkeletonProps) {
 
 export { Skeleton };
 export type { SkeletonProps };
-

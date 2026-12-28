@@ -25,9 +25,9 @@ function Input({ className, as = "input", ...props }: InputComponentProps) {
     <Component
       type={as === "textarea" ? undefined : (props as any).type}
       className={cn(
-        // Curiosity Design: square corners, navy canvas surface, neutral border,
-        // favicon-blue focus ring. No rounded UI anywhere.
-        "flex w-full rounded-none border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-colors duration-150 ease-out disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--focus)] disabled:bg-[var(--surface-muted)]",
+        // OpenRouter light theme: 6px radius (rounded-md), light background,
+        // subtle rgba(3,8,10,0.078) border, #7624f4 focus ring.
+        "flex w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-sm text-[var(--foreground)] placeholder-[var(--text-muted)] transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--ring)] disabled:bg-[var(--muted)]",
         as === "textarea" && "resize-none",
         className,
       )}
@@ -38,4 +38,3 @@ function Input({ className, as = "input", ...props }: InputComponentProps) {
 
 export { Input };
 export type { InputProps, TextareaProps };
-

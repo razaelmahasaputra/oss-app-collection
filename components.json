@@ -20,8 +20,5 @@
     "hooks": "@/hooks"
   },
   "menuColor": "default",
-  "menuAccent": "subtle",
-  "registries": {
-    "@curiosity-ui": "https://curiousity-design.vercel.app/t/curiousity-design/components/registry/items/{name}.json"
-  }
+  "menuAccent": "subtle"
 }

@@ -1,6 +1,8 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
+// OpenRouter light theme: 6px radius (rounded-md), light background,
+// subtle rgba(3,8,10,0.078) border.
 const Card = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
@@ -10,7 +12,7 @@ const Card = React.forwardRef<
     role="region"
     aria-label="Card"
     className={cn(
-      "rounded-none border border-[var(--border)] bg-[var(--bg)] text-[var(--text-primary)]",
+      "rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]",
       className,
     )}
     {...props}
@@ -85,4 +87,3 @@ export {
   CardContent,
   CardFooter,
 };
-

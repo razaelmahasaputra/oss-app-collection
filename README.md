@@ -7,7 +7,6 @@ A curated, public list of my favorite open-source applications. Built with Next.
 - Search apps by name, description, or tag.
 - Filter by category and tag.
 - Detail page per app (description, screenshots, links, metadata).
-- Light/dark theme toggle.
 - Fully static — fast and cheap to host.
 
 ## Getting started
