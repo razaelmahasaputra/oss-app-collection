@@ -34,11 +34,10 @@
 }
 
 :root {
-  /* OpenRouter dark theme tokens (Curiosity Design structure, dark only).
-     canvas #030409 (dark navy, Curiosity canvas hue darkened), text #fcfcfe,
-     border rgba(255,255,255,0.078), primary #7624f4 with white #fcfcfe
-     primary-foreground. Dark theme only — always on, no light block, no
-     .dark class, no theme toggle. */
+  /* Design tokens — dark theme only (see globals.css :root).
+     canvas #030409, text #fcfcfe, border rgba(255,255,255,0.078),
+     primary #7624f4 with white primary-foreground. Always on, no light mode,
+     no theme toggle. */
   --background: #030409;
   --foreground: #fcfcfe;
   --primary: #7624f4;
@@ -77,7 +76,7 @@
   }
 }
 
-/* OpenRouter dark: subtle skeleton pulse for pending states.
+/* Skeleton pulse for pending states.
    Dark muted fill with a subtle light/purple shimmer. */
 .skeleton-bar {
   background: var(--muted);

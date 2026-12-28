@@ -65,9 +65,6 @@ export default function Home() {
               </div>
               <h1 className="text-sm font-semibold tracking-tight">App Collection</h1>
             </div>
-            <Badge variant="outline" className="text-[10px]">
-              OpenRouter
-            </Badge>
           </div>
         </div>
       </header>

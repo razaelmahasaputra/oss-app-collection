@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-// OpenRouter dark theme: 6px radius (rounded-md), dark background,
+// Design tokens: 6px radius (rounded-md), dark background,
 // subtle rgba(255,255,255,0.078) border.
 interface CardProps
   extends React.HTMLAttributes<HTMLDivElement> {

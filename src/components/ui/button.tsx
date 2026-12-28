@@ -2,7 +2,7 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-// OpenRouter dark theme: primary #7624f4 buttons with white text,
+// Design tokens: primary #7624f4 buttons with white text,
 // 6px radius (rounded-md), subtle borders, dark backgrounds.
 // Transitions: 0.15s cubic-bezier(0.4, 0, 0.2, 1) via transition-colors.
 const buttonVariants = cva(
