@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
-// Design tokens: 6px radius (rounded-md), dark card surface,
+// Design tokens: square corners (rounded-none), dark card surface,
 // subtle border with primary hover accent, chip-style metadata.
 export function AppCard({ app }: { app: App }) {
   const initial = app.name.charAt(0).toUpperCase();
@@ -18,7 +18,7 @@ export function AppCard({ app }: { app: App }) {
       <Card className="border-[var(--border)] hover:border-[var(--primary)] transition-colors group clip-fox-facet">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-md bg-muted text-base font-semibold border border-border">
+            <div className="flex h-10 w-10 items-center justify-center rounded-none bg-muted text-base font-semibold border border-border">
               {app.logo ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={app.logo} alt={app.name} className="h-8 w-8 object-contain" />

@@ -25,9 +25,9 @@ function Input({ className, as = "input", ...props }: InputComponentProps) {
     <Component
       type={as === "textarea" ? undefined : (props as any).type}
       className={cn(
-        // Design tokens: 6px radius (rounded-md), dark background,
+        // Design tokens: square corners (rounded-none), dark background,
         // subtle rgba(255,255,255,0.078) border, #7624f4 focus ring.
-        "flex w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-sm text-[var(--foreground)] placeholder-[var(--text-muted)] transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--ring)] disabled:bg-[var(--muted)]",
+        "flex w-full rounded-none border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-sm text-[var(--foreground)] placeholder-[var(--text-muted)] transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--ring)] disabled:bg-[var(--muted)]",
         as === "textarea" && "resize-none",
         className,
       )}

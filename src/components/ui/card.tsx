@@ -1,7 +1,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-// Design tokens: 6px radius (rounded-md), dark background,
+// Design tokens: square corners (rounded-none), dark background,
 // subtle rgba(255,255,255,0.078) border.
 interface CardProps
   extends React.HTMLAttributes<HTMLDivElement> {
@@ -14,7 +14,7 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(({ className, foxFacet 
     role="region"
     aria-label="Card"
     className={cn(
-      "rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]",
+      "rounded-none border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]",
       foxFacet && "clip-fox-facet",
       className,
     )}

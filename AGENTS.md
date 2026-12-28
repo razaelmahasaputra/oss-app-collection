@@ -36,9 +36,9 @@ always on, no light mode and no theme toggle.
   darkened), text/foreground `#fcfcfe`, border `rgba(255, 255, 255, 0.078)`,
   primary `#7624f4` with white `#fcfcfe` primary-foreground, muted surface
   `#0a0a0f`, muted text `#9ca3af`, destructive `#ef4444`, accent = primary
-  `#7624f4`, radius 6px (`rounded-md`), transitions
+  `#7624f4`, radius 0px (`rounded-none`), transitions
   `0.15s cubic-bezier(0.4, 0, 0.2, 1)`.
-- Structure from Curiosity Design: square-ish cards/buttons with a fox-facet
+- Structure from Curiosity Design: square cards/buttons with a fox-facet
   clip-path cut on the top-right corner and a spring press (active: scale 0.97
   over 180ms).
 - Font: Geist sans/mono, font-weight 500 medium.

@@ -10,9 +10,9 @@ function Skeleton({ className, ...props }: SkeletonProps) {
     <div
       {...props}
       className={cn(
-        // Design tokens: 6px radius (rounded-md), muted dark fill
+        // Design tokens: square corners (rounded-none), muted dark fill
         // with a subtle light/purple pulse for pending states.
-        "skeleton-bar rounded-md animate-pulse",
+        "skeleton-bar rounded-none animate-pulse",
         className,
       )}
     />

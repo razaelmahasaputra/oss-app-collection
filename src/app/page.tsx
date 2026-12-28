@@ -60,7 +60,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 py-3">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <div className="rounded-md bg-[var(--primary)] px-2 py-0.5 text-[var(--primary-foreground)] text-[10px] font-bold tracking-tighter uppercase">
+              <div className="rounded-none bg-[var(--primary)] px-2 py-0.5 text-[var(--primary-foreground)] text-[10px] font-bold tracking-tighter uppercase">
                 OSS
               </div>
               <h1 className="text-sm font-semibold tracking-tight">App Collection</h1>
@@ -97,7 +97,7 @@ export default function Home() {
         </div>
         {filtered.length === 0 && (
           <div className="mt-8 flex flex-col items-center justify-center gap-3 text-center">
-            <Skeleton className="w-20 h-20 rounded-md bg-muted" />
+            <Skeleton className="w-20 h-20 rounded-none bg-muted" />
             <p className="text-[var(--muted-foreground)]">No apps found.</p>
           </div>
         )}

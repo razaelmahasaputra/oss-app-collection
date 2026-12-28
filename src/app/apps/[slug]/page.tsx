@@ -35,7 +35,7 @@ export default async function AppDetail({ params }: { params: Promise<{ slug: st
       </header>
       <main className="mx-auto max-w-4xl px-4 py-8">
         <div className="flex flex-col lg:flex-row gap-6 items-start">
-          <div className="flex h-16 w-16 items-center justify-center rounded-md bg-muted text-3xl font-semibold border border-border shrink-0">
+          <div className="flex h-16 w-16 items-center justify-center rounded-none bg-muted text-3xl font-semibold border border-border shrink-0">
             {app.name.charAt(0).toUpperCase()}
           </div>
           <div className="flex flex-col gap-1">
@@ -60,7 +60,7 @@ export default async function AppDetail({ params }: { params: Promise<{ slug: st
             href={app.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap outline-none select-none cursor-pointer transition-colors disabled:pointer-events-none disabled:opacity-50 border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--muted)] h-8 px-3 gap-1"
+            className="inline-flex shrink-0 items-center justify-center rounded-none border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap outline-none select-none cursor-pointer transition-colors disabled:pointer-events-none disabled:opacity-50 border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--muted)] h-8 px-3 gap-1"
           >
             Repository
           </a>
@@ -69,7 +69,7 @@ export default async function AppDetail({ params }: { params: Promise<{ slug: st
               href={app.homepageUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap outline-none select-none cursor-pointer transition-colors disabled:pointer-events-none disabled:opacity-50 border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--muted)] h-8 px-3 gap-1 ml-2"
+              className="inline-flex shrink-0 items-center justify-center rounded-none border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap outline-none select-none cursor-pointer transition-colors disabled:pointer-events-none disabled:opacity-50 border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--muted)] h-8 px-3 gap-1 ml-2"
             >
               Homepage
             </a>
@@ -94,7 +94,7 @@ export default async function AppDetail({ params }: { params: Promise<{ slug: st
             <h2 className="mb-4 text-lg font-semibold tracking-tight">Screenshots</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {app.screenshots.map((s) => (
-                <Card key={s} className="rounded-md overflow-hidden">
+                <Card key={s} className="rounded-none overflow-hidden">
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={s}
