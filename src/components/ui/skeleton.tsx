@@ -10,8 +10,8 @@ function Skeleton({ className, ...props }: SkeletonProps) {
     <div
       {...props}
       className={cn(
-        // OpenRouter light theme: 6px radius (rounded-md), muted light fill
-        // with a subtle purple pulse for pending states.
+        // OpenRouter dark theme: 6px radius (rounded-md), muted dark fill
+        // with a subtle light/purple pulse for pending states.
         "skeleton-bar rounded-md animate-pulse",
         className,
       )}

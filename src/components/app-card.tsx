@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
-// OpenRouter light theme: 6px radius (rounded-md), light card surface,
+// OpenRouter dark theme: 6px radius (rounded-md), dark card surface,
 // subtle border with primary hover accent, chip-style metadata.
 export function AppCard({ app }: { app: App }) {
   const initial = app.name.charAt(0).toUpperCase();

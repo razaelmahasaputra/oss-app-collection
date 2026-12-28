@@ -2,8 +2,8 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-// OpenRouter light theme: 6px radius (rounded-md), subtle borders,
-// light backgrounds, primary accent for the accent variant.
+// OpenRouter dark theme: 6px radius (rounded-md), subtle borders,
+// dark surfaces, primary accent for the accent variant.
 const badgeVariants = cva(
   "inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap transition-colors",
   {

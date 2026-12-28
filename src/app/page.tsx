@@ -47,7 +47,7 @@ export default function Home() {
       variant={selected ? "default" : "outline"}
       size="sm"
       onClick={onSelect}
-      className="text-muted hover:text-foreground whitespace-nowrap"
+      className="text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap"
       aria-pressed={selected}
     >
       {label}
@@ -74,7 +74,7 @@ export default function Home() {
       <main className="mx-auto max-w-6xl px-4 py-8">
         <div className="mb-8 flex flex-col gap-5">
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
+            <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[var(--muted-foreground)]" />
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -101,7 +101,7 @@ export default function Home() {
         {filtered.length === 0 && (
           <div className="mt-8 flex flex-col items-center justify-center gap-3 text-center">
             <Skeleton className="w-20 h-20 rounded-md bg-muted" />
-            <p className="text-muted">No apps found.</p>
+            <p className="text-[var(--muted-foreground)]">No apps found.</p>
           </div>
         )}
       </main>

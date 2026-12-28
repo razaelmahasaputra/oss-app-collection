@@ -1,8 +1,8 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-// OpenRouter light theme: 6px radius (rounded-md), light background,
-// subtle rgba(3,8,10,0.078) border.
+// OpenRouter dark theme: 6px radius (rounded-md), dark background,
+// subtle rgba(255,255,255,0.078) border.
 interface CardProps
   extends React.HTMLAttributes<HTMLDivElement> {
   foxFacet?: boolean;

@@ -14,10 +14,10 @@
   --color-destructive: #ef4444;
   --color-accent-foreground: var(--primary-foreground);
   --color-accent: var(--primary);
-  --color-muted-foreground: #6b7280;
-  --color-muted: #f3f4f6;
-  --color-secondary-foreground: var(--foreground);
-  --color-secondary: #f3f4f6;
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--muted-foreground);
+  --color-secondary: var(--muted);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
   --color-popover-foreground: var(--foreground);
@@ -34,30 +34,32 @@
 }
 
 :root {
-  /* OpenRouter light theme (tokens scraped from openrouter.ai).
-     canvas #fcfcfe, text #03080a, border rgba(3,8,10,0.078), primary #7624f4.
-     Light theme only — no dark mode. */
-  --background: #fcfcfe;
-  --foreground: #03080a;
+  /* OpenRouter dark theme tokens (Curiosity Design structure, dark only).
+     canvas #030409 (dark navy, Curiosity canvas hue darkened), text #fcfcfe,
+     border rgba(255,255,255,0.078), primary #7624f4 with white #fcfcfe
+     primary-foreground. Dark theme only — always on, no light block, no
+     .dark class, no theme toggle. */
+  --background: #030409;
+  --foreground: #fcfcfe;
   --primary: #7624f4;
   --primary-foreground: #fcfcfe;
-  --border: rgba(3, 8, 10, 0.078);
-  --input: rgba(3, 8, 10, 0.078);
+  --border: rgba(255, 255, 255, 0.078);
+  --input: rgba(255, 255, 255, 0.078);
   --ring: #7624f4;
   --radius: 6px;
 
-  --surface: #fafafa;
-  --surface-muted: #f3f4f6;
-  --muted: #f3f4f6;
-  --text-primary: #03080a;
-  --text-secondary: #4b5563;
-  --text-muted: #6b7280;
-  --muted-foreground: #6b7280;
+  --surface: #0a0a0f;
+  --surface-muted: #0a0a0f;
+  --muted: #0a0a0f;
+  --text-primary: #fcfcfe;
+  --text-secondary: #9ca3af;
+  --text-muted: #9ca3af;
+  --muted-foreground: #9ca3af;
   --accent: #7624f4;
   --accent-solid: #7624f4;
   --accent-fg: #fcfcfe;
   --destructive: #ef4444;
-  --skeleton-bar: #e5e7eb;
+  --skeleton-bar: #0a0a0f;
   --focus: #7624f4;
 }
 
@@ -75,7 +77,8 @@
   }
 }
 
-/* OpenRouter light: subtle skeleton pulse for pending states. */
+/* OpenRouter dark: subtle skeleton pulse for pending states.
+   Dark muted fill with a subtle light/purple shimmer. */
 .skeleton-bar {
   background: var(--muted);
   overflow: hidden;
@@ -90,7 +93,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(118, 36, 244, 0.10),
+    rgba(118, 36, 244, 0.15),
     transparent
   );
   animation: skeleton-pulse 1.4s ease-in-out infinite;

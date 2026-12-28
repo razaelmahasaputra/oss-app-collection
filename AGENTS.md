@@ -29,19 +29,24 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Design
 
-Curiosity Design structure + OpenRouter color tokens — single light theme only,
-no dark mode and no theme toggle.
+Curiosity Design structure + OpenRouter color tokens — single dark theme only,
+always on, no light mode and no theme toggle.
 
-- Tokens (scraped from openrouter.ai): canvas/background `#fcfcfe`,
-  text/foreground `#03080a`, border `rgba(3, 8, 10, 0.078)`, primary `#7624f4`
-  with white primary-foreground, muted `#f3f4f6`, radius 6px (`rounded-md`),
-  transitions `0.15s cubic-bezier(0.4, 0, 0.2, 1)`.
+- Tokens (scraped from openrouter.ai): canvas/background `#030409` (dark
+  navy, Curiosity canvas hue darkened), text/foreground `#fcfcfe`, border
+  `rgba(255, 255, 255, 0.078)`, primary `#7624f4` with white `#fcfcfe`
+  primary-foreground, muted surface `#0a0a0f`, muted text `#9ca3af`,
+  destructive `#ef4444`, accent = primary `#7624f4`, radius 6px
+  (`rounded-md`), transitions `0.15s cubic-bezier(0.4, 0, 0.2, 1)`.
 - Structure from Curiosity Design: square-ish cards/buttons with a fox-facet
   clip-path cut on the top-right corner and a spring press (active: scale 0.97
   over 180ms).
 - Font: Geist sans/mono, font-weight 500 medium.
 - shadcn/ui components (button, card, badge, input, separator, skeleton)
-  restyled to OpenRouter tokens, baseColor `neutral`, no custom registry.
+  restyled to OpenRouter dark tokens, baseColor `neutral`, no custom registry.
+  All colors reference CSS variables in `globals.css :root`; no hex/rgb
+  literals in components. Skeleton uses a dark muted fill with a subtle
+  light/purple shimmer.
 
 ## Routes
 
