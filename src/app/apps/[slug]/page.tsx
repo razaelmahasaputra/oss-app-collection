@@ -56,25 +56,23 @@ export default async function AppDetail({ params }: { params: Promise<{ slug: st
         <Separator className="my-8" />
 
         <div className="flex flex-wrap gap-3">
-          <Button asChild variant="outline" size="sm">
-            <Link
-              href={app.repoUrl}
+          <a
+            href={app.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap outline-none select-none cursor-pointer transition-colors disabled:pointer-events-none disabled:opacity-50 border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--muted)] h-8 px-3 gap-1"
+          >
+            Repository
+          </a>
+          {app.homepageUrl && (
+            <a
+              href={app.homepageUrl}
               target="_blank"
               rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap outline-none select-none cursor-pointer transition-colors disabled:pointer-events-none disabled:opacity-50 border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--muted)] h-8 px-3 gap-1 ml-2"
             >
-              Repository
-            </Link>
-          </Button>
-          {app.homepageUrl && (
-            <Button asChild variant="outline" size="sm" className="ml-2">
-              <Link
-                href={app.homepageUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Homepage
-              </Link>
-            </Button>
+              Homepage
+            </a>
           )}
         </div>
 
