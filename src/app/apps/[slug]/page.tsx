@@ -43,7 +43,7 @@ export default async function AppDetail({ params }: { params: Promise<{ slug: st
             <Badge variant="outline">{app.license}</Badge>
             <Badge variant="outline">{app.platform}</Badge>
             {app.tags.map((t) => (
-              <Badge key={t} variant="secondary">
+              <Badge key={t} variant="outline">
                 {t}
               </Badge>
             ))}
