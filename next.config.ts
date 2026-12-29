@@ -2,8 +2,6 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   basePath: "/t/oss-app-collection",
-  /* config options here */
-  cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
     rules: {
