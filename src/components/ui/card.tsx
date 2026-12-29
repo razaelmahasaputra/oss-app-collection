@@ -11,8 +11,6 @@ interface CardProps
 const Card = React.forwardRef<HTMLDivElement, CardProps>(({ className, foxFacet = false, ...props }, ref) => (
   <div
     ref={ref}
-    role="region"
-    aria-label="Card"
     className={cn(
       "rounded-none border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]",
       foxFacet && "clip-fox-facet",

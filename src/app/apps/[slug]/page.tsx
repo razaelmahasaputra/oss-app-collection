@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { apps } from "@/data/apps";
+import { getApp, getPublishedSlugs } from "@/data/index";
 import {
   Card,
   CardContent,
@@ -9,16 +9,16 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 
-export function generateStaticParams() {
-  return apps.map((a) => ({ slug: a.slug }));
+export async function generateStaticParams() {
+  const slugs = await getPublishedSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export default async function AppDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const app = apps.find((a) => a.slug === slug);
+  const app = await getApp(slug);
   if (!app) notFound();
 
   return (
@@ -33,11 +33,22 @@ export default async function AppDetail({ params }: { params: Promise<{ slug: st
           </Link>
         </div>
       </header>
-      <main className="mx-auto max-w-4xl px-4 py-8">
+      <main className="mx-auto max-w-4xl px-4 py-8 scroll-pb-12">
         <div className="flex flex-col lg:flex-row gap-6 items-start">
-          <div className="flex h-16 w-16 items-center justify-center rounded-none bg-muted text-3xl font-semibold border border-border shrink-0">
-            {app.name.charAt(0).toUpperCase()}
-          </div>
+          {app.logo ? (
+            <>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={app.logo}
+                alt={app.name}
+                className="h-16 w-16 shrink-0 rounded-none border border-border bg-muted object-contain"
+              />
+            </>
+          ) : (
+            <div className="flex h-16 w-16 items-center justify-center rounded-none bg-muted text-3xl font-semibold border border-border shrink-0">
+              {app.name.charAt(0).toUpperCase()}
+            </div>
+          )}
           <div className="flex flex-col gap-1">
             <h1 className="text-2xl font-bold tracking-tight">{app.name}</h1>
             <p className="text-[var(--text-secondary)]">{app.shortDescription}</p>
@@ -62,7 +73,7 @@ export default async function AppDetail({ params }: { params: Promise<{ slug: st
             rel="noopener noreferrer"
             className="inline-flex shrink-0 items-center justify-center rounded-none border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap outline-none select-none cursor-pointer transition-colors disabled:pointer-events-none disabled:opacity-50 border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--muted)] h-8 px-3 gap-1"
           >
-            Repository
+            Repository (opens in new tab)
           </a>
           {app.homepageUrl && (
             <a
@@ -71,7 +82,7 @@ export default async function AppDetail({ params }: { params: Promise<{ slug: st
               rel="noopener noreferrer"
               className="inline-flex shrink-0 items-center justify-center rounded-none border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap outline-none select-none cursor-pointer transition-colors disabled:pointer-events-none disabled:opacity-50 border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--muted)] h-8 px-3 gap-1 ml-2"
             >
-              Homepage
+              Homepage (opens in new tab)
             </a>
           )}
         </div>
@@ -95,7 +106,7 @@ export default async function AppDetail({ params }: { params: Promise<{ slug: st
             <div className="grid gap-3 sm:grid-cols-2">
               {app.screenshots.map((s) => (
                 <Card key={s} className="rounded-none overflow-hidden">
-                  // eslint-disable-next-line @next/next/no-img-element
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={s}
                     alt={app.name}

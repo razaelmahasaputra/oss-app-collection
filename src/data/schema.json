@@ -1,0 +1,91 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OSS App Frontmatter",
+  "type": "object",
+  "required": ["slug", "status", "name", "shortDescription", "category", "tags", "platform", "license", "repoUrl"],
+  "properties": {
+    "slug": {
+      "type": "string",
+      "description": "Unique identifier, used as filename and URL /apps/[slug]"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "under-review", "published", "archived"],
+      "description": "Publish status of the app"
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name of the app"
+    },
+    "shortDescription": {
+      "type": "string",
+      "maxLength": 150,
+      "description": "One-line description for the app card"
+    },
+    "category": {
+      "type": "string",
+      "description": "Must match one of the defined categories"
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "List of tags for filtering"
+    },
+    "platform": {
+      "type": "string",
+      "enum": ["web", "desktop", "mobile", "cli"],
+      "description": "Target platform of the app"
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX license identifier (e.g. MIT, GPL-3.0)"
+    },
+    "repoUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "Public repository URL"
+    },
+    "homepageUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "Official homepage URL (optional)"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "assets": {
+      "type": "object",
+      "properties": {
+        "logo": { "type": "string", "format": "uri" },
+        "screenshots": {
+          "type": "array",
+          "items": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "virusTotal": {
+          "type": "object",
+          "properties": {
+            "scannedAt": { "type": "string", "format": "date-time" },
+            "status": { "type": "string" },
+            "scanId": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

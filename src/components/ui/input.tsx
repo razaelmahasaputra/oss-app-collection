@@ -23,7 +23,7 @@ function Input({ className, as = "input", ...props }: InputComponentProps) {
   const Component = as === "textarea" ? "textarea" : "input";
   return (
     <Component
-      type={as === "textarea" ? undefined : (props as any).type}
+      type={as === "textarea" ? undefined : (props as { type?: string }).type}
       className={cn(
         // Design tokens: square corners (rounded-none), dark background,
         // subtle rgba(255,255,255,0.078) border, #7624f4 focus ring.

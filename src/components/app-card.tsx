@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { App } from "@/lib/types";
+import type { App } from "@/data/index";
 import {
   Card,
   CardContent,
@@ -30,14 +30,16 @@ export function AppCard({ app }: { app: App }) {
               <CardTitle className="text-base font-semibold leading-none truncate">
                 {app.name}
               </CardTitle>
-              <CardDescription className="text-xs">{app.category}</CardDescription>
+              <CardDescription className="text-[10px] font-semibold text-[var(--foreground)] tracking-tight uppercase">
+                {app.category}
+              </CardDescription>
             </div>
           </div>
-          <Badge variant="outline" className="text-[10px] px-2 py-1">
+          <Badge variant="outline" className="border-[var(--primary)] text-[var(--primary-foreground)] text-[10px] px-2 py-1">
             {app.platform}
           </Badge>
         </CardHeader>
-        <CardDescription className="line-clamp-2 text-sm">{app.shortDescription}</CardDescription>
+        <CardDescription className="line-clamp-2 text-sm py-4">{app.shortDescription}</CardDescription>
         <CardContent className="pt-3">
           <div className="flex flex-wrap gap-1.5">
             {app.tags.slice(0, 4).map((t) => (

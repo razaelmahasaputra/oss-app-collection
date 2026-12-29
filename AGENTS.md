@@ -18,12 +18,12 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Project Overview
 
-**OSS App Collection** — a curated list of favorite open-source apps. The site is public and read-only; contributions happen via PR by editing `src/data/apps.ts`.
+**OSS App Collection** — a curated list of favorite open-source apps. The site is public and read-only; contributions happen via PR by adding a Markdown file to `src/data/apps/[slug].md`.
 
 ## Stack
 
 - Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, shadcn/ui
-- Data is file-based in `src/data/apps.ts` (no CMS)
+- Data is file-based in `src/data/apps/[slug].md` (no CMS)
 - Deployed on Vercel
 - Build requires `--webpack` on Android/Termux (Turbopack is unsupported on android/arm64); production builds run on Vercel
 
@@ -56,8 +56,10 @@ always on, no light mode and no theme toggle.
 
 ## Conventions
 
-- Edit `src/data/apps.ts` to add apps, then open a PR
+- Add a Markdown file to `src/data/apps/[slug].md` to add an app, then open a PR
 - Run builds with `--webpack` locally (Termux); Vercel builds normally
+- Supabase: bucket `gallery-app-collection` is public-read; uploads are restricted to authenticated users (PNG/GIF, max 15 MB). Env: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (optional `NEXT_PUBLIC_SUPABASE_BUCKET`). Never commit a secret key; it is server-only and must not use the `NEXT_PUBLIC_` prefix.
+- App data (metadata/description) stays in the Markdown files; `src/data/index.ts` resolves `assets` to public Supabase Storage URLs.
 
 ## Related Repo
 
