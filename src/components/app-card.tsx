@@ -24,10 +24,10 @@ export function AppCard({ app }: { app: App }) {
       >
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-none bg-muted text-base font-semibold border border-border">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-none bg-muted text-base font-semibold border border-border">
               {app.logo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={app.logo} alt="" className="h-8 w-8 object-contain" />
+                <img src={app.logo} alt="" className="h-full w-full object-cover" />
               ) : (
                 initial
               )}
