@@ -25,7 +25,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 - Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, shadcn/ui
 - Data is file-based in `src/data/apps/[slug].md` (no CMS)
 - Deployed on Vercel
-- Build requires `--webpack` on Android/Termux (Turbopack is unsupported on android/arm64); production builds run on Vercel
+- Turbopack is unsupported on Android/Termux (android/arm64); production builds run on Vercel
 
 ## Design
 
@@ -56,8 +56,9 @@ always on, no light mode and no theme toggle.
 
 ## Conventions
 
+- Do not run a local site build, push changes, or deploy after finishing work unless the user explicitly asks for that action or has given a standing instruction to do it automatically
+- Verify changes with `pnpm exec tsc --noEmit` and `pnpm lint` only; leave the build, push, and deploy undone when they were not requested, and say so in the final report
 - Add a Markdown file to `src/data/apps/[slug].md` to add an app, then open a PR
-- Run builds with `--webpack` locally (Termux); Vercel builds normally
 - Supabase: bucket `gallery-app-collection` is public-read; uploads are restricted to authenticated users (PNG/GIF, max 15 MB). Env: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (optional `NEXT_PUBLIC_SUPABASE_BUCKET`). Never commit a secret key; it is server-only and must not use the `NEXT_PUBLIC_` prefix.
 - App data (metadata/description) stays in the Markdown files; `src/data/index.ts` resolves `assets` to public Supabase Storage URLs.
 

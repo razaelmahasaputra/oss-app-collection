@@ -105,6 +105,14 @@
     transform: translateX(100%);
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-bar::after {
+    animation: none;
+  }
+  .skeleton-bar.animate-pulse {
+    animation: none;
+  }
+}
 
 /* Curiosity Design: small fox-facet bevel on the top-right corner only. */
 .clip-fox-facet {

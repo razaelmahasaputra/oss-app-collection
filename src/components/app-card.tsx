@@ -14,14 +14,20 @@ import { Badge } from "@/components/ui/badge";
 export function AppCard({ app }: { app: App }) {
   const initial = app.name.charAt(0).toUpperCase();
   return (
-    <Link href={`/apps/${app.slug}`} className="block">
-      <Card className="border-[var(--border)] hover:border-[var(--primary)] transition-colors group clip-fox-facet">
+    <Link
+      href={`/apps/${app.slug}`}
+      className="block h-full focus-visible:outline-2 focus-visible:outline-[var(--ring)] focus-visible:outline-offset-2"
+    >
+      <Card
+        foxFacet
+        className="group flex h-full flex-col border-[var(--border)] transition-colors hover:border-[var(--primary)]"
+      >
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-none bg-muted text-base font-semibold border border-border">
               {app.logo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={app.logo} alt={app.name} className="h-8 w-8 object-contain" />
+                <img src={app.logo} alt="" className="h-8 w-8 object-contain" />
               ) : (
                 initial
               )}
@@ -35,13 +41,15 @@ export function AppCard({ app }: { app: App }) {
               </CardDescription>
             </div>
           </div>
-          <Badge variant="outline" className="border-[var(--primary)] text-[var(--primary-foreground)] text-[10px] px-2 py-1">
+          <Badge variant="outline" className="shrink-0 border-[var(--primary)] text-[var(--primary-foreground)] text-[10px] px-2 py-1">
             {app.platform}
           </Badge>
         </CardHeader>
-        <CardDescription className="line-clamp-2 text-sm py-4">{app.shortDescription}</CardDescription>
-        <CardContent className="pt-3">
-          <div className="flex flex-wrap gap-1.5">
+        <CardContent className="flex flex-1 flex-col">
+          <CardDescription className="line-clamp-2 text-sm leading-6">
+            {app.shortDescription}
+          </CardDescription>
+          <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
             {app.tags.slice(0, 4).map((t) => (
               <Badge key={t} variant="default" className="text-[10px] px-2 py-1">
                 {t}
