@@ -39,7 +39,7 @@ pnpm start
 
 ## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). Add your favorite OSS app by adding a Markdown file to `src/data/apps/` (see `template.md`).
+See [CONTRIBUTING.md](./CONTRIBUTING.md). Add your favorite OSS app by adding a Markdown file to `src/data/apps/` (see the template in CONTRIBUTING.md).
 
 ## Deployment
 

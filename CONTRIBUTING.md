@@ -5,7 +5,7 @@ Thanks for contributing to OSS App Collection!
 ## Add an app
 
 1. Fork and clone the repo.
-2. Copy `src/data/apps/template.md` to `src/data/apps/[slug].md` (use a URL-safe slug, e.g. `my-app`).
+2. Create `src/data/apps/[slug].md` from the template below (use a URL-safe slug, e.g. `my-app`).
 3. Fill in the frontmatter:
    - `status` — start with `draft`. Move it to `under-review` for review, then `published` after approval, or `archived` when retired.
    - `assets.logo` / `assets.screenshots` — public URLs from the Supabase bucket `gallery-app-collection` (public read; upload is restricted to authenticated users, `image/png` or `image/gif`, max 15 MB). Upload them yourself or ask a maintainer; assets are not committed to this repo.
