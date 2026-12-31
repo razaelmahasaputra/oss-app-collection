@@ -50,7 +50,7 @@ Write your app's long description here in Markdown.
 Before publishing, run:
 
 ```bash
-export VT_API_KEY='your-api-key'
+export VT_API_KEY=<api-key>
 node scripts/virustotal-check.js "https://github.com/org/repo"
 ```
 
