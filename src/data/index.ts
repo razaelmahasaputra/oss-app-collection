@@ -7,7 +7,7 @@ import { storagePublicUrl } from "@/lib/supabase";
 const appsDir = path.join(process.cwd(), "src/data/apps");
 
 export type AppStatus = "draft" | "under-review" | "published" | "archived";
-export type AppPlatform = "web" | "desktop" | "mobile" | "cli";
+export type Platform = "web" | "desktop" | "mobile" | "cli";
 
 export interface AppAssets {
   logo?: string;
@@ -41,7 +41,7 @@ export interface AppFrontmatter {
   shortDescription: string;
   category: string;
   tags: string[];
-  platform: AppPlatform;
+  platform: Platform;
   license: string;
   repoUrl: string;
   homepageUrl?: string;
@@ -193,7 +193,7 @@ export async function getApps(): Promise<App[]> {
       shortDescription: frontmatter.shortDescription as string,
       category: frontmatter.category as string,
       tags: ((frontmatter.tags as string[]) || []) as string[],
-      platform: (frontmatter.platform as AppPlatform) || "web",
+      platform: (frontmatter.platform as Platform) || "web",
       license: frontmatter.license as string,
       repoUrl: frontmatter.repoUrl as string,
       homepageUrl: frontmatter.homepageUrl,
