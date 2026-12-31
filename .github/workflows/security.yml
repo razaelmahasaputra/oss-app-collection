@@ -75,5 +75,7 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Generate Next.js route types
+        run: pnpm exec next typegen
       - name: Type check
         run: pnpm exec tsc --noEmit

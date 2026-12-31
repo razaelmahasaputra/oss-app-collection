@@ -23,7 +23,7 @@ function getApiKey() {
   const key = process.env.VT_API_KEY || process.env.VIRUSTOTAL_API_KEY;
   if (!key) {
     console.error("Error: VT_API_KEY belum di-set.");
-    console.error("Jalankan: export VT_API_KEY='your-api-key'");
+    console.error("Jalankan: export VT_API_KEY=<api-key>");
     process.exit(1);
   }
   return key;
